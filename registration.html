@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-pink-50 text-gray-800">
+
+    <header class="fixed top-0 left-0 w-full bg-pink-300 shadow-md z-50">
+        <nav class="max-w-5xl mx-auto flex items-center justify-center gap-10 py-4 
+                    text-white font-semibold text-lg tracking-wide">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="registration.html">Registration</a>
+        </nav>
+    </header>
+
+    <div class="mt-28"></div>
+
+    <section class="text-center mb-8">
+        <h1 class="text-4xl font-extrabold text-pink-700">Registration Form</h1>
+    </section>
+
+    <div class="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-xl border border-pink-200">
+
+        <form id="regForm" class="space-y-5">
+
+
+            <div>
+                <label class="font-semibold text-pink-700">First Name</label>
+                <input type="text" id="firstName" maxlength="40"
+                    class="mt-2 w-full px-4 py-3 border border-pink-300 rounded-xl bg-pink-100 text-pink-800"
+                    required>
+            </div>
+
+            <div>
+                <label class="font-semibold text-pink-700">Last Name</label>
+                <input type="text" id="lastName" maxlength="40"
+                    class="mt-2 w-full px-4 py-3 border border-pink-300 rounded-xl bg-pink-100 text-pink-800"
+                    required>
+            </div>
+
+            <div>
+                <label class="font-semibold text-pink-700">NIM</label>
+                <input type="number" id="nim"
+                    class="mt-2 w-full px-4 py-3 border border-pink-300 rounded-xl bg-pink-100 text-pink-800"
+                    required>
+            </div>
+
+            <div>
+                <label class="font-semibold text-pink-700">Phone Number</label>
+                <input type="number" id="phone"
+                    class="mt-2 w-full px-4 py-3 border border-pink-300 rounded-xl bg-pink-100 text-pink-800"
+                    required>
+            </div>
+
+            <div>
+                <label class="font-semibold text-pink-700">Email</label>
+                <input type="email" id="email"
+                    class="mt-2 w-full px-4 py-3 border border-pink-300 rounded-xl bg-pink-100 text-pink-800"
+                    required>
+            </div>
+
+            <div>
+                <label class="font-semibold text-pink-700">Password</label>
+                <input type="password" id="password"
+                    class="mt-2 w-full px-4 py-3 border border-pink-300 rounded-xl bg-pink-100 text-pink-800"
+                    required>
+            </div>
+
+            <button 
+                type="submit"
+                class="w-full bg-pink-400 text-white py-3 rounded-xl text-xl font-bold hover:opacity-90 transition">
+                Submit
+            </button>
+
+        </form>
+    </div>
+
+    <script>
+        document.getElementById("regForm").addEventListener("submit", function(e) {
+            e.preventDefault(); 
+
+    
+            const firstName = document.getElementById("firstName").value.trim();
+            const lastName = document.getElementById("lastName").value.trim();
+            const nim = document.getElementById("nim").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value.trim();
+
+        
+            if (!/^\d{1,7}$/.test(nim)) {
+                alert("NIM must be numbers only and maximum 7 digits.");
+                return;
+            }
+
+        
+            if (!/^\d{1,15}$/.test(phone)) {
+                alert("Phone Number must be numbers only and maximum 15 digits.");
+                return;
+            }
+
+            if (!/^[A-Za-z0-9._%+-]+@unai\.edu$/.test(email)) {
+                alert("Email must be a valid UNAI email ending with @unai.edu.");
+                return;
+            }
+
+            if (!/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d)[A-Za-z\d]{8,16}$/.test(password)) {
+                alert(
+                    "Password must be 8–16 characters, contain uppercase, lowercase, number, and no symbols."
+                );
+                return;
+            }
+
+            alert("Registration Successful");
+        });
+    </script>
+
+</body>
+</html>

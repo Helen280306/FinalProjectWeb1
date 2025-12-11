@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator page</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-pink-50 text-gray-800">
+
+    <header class="fixed top-0 left-0 w-full bg-pink-300 shadow-md z-50">
+        <nav class="max-w-5xl mx-auto flex items-center justify-center gap-10 py-4 
+                    text-white font-semibold text-lg tracking-wide">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="calculator.html">Calculator</a>
+            <a href="registration.html">Registration</a>
+        </nav>
+    </header>
+
+    <div class="mt-28"></div>
+
+    <section class="text-center mb-6">
+        <h1 class="text-4xl font-extrabold text-pink-700">Calculator</h1>
+    </section>
+
+    <div class="max-w-sm mx-auto bg-white p-6 rounded-2xl shadow-xl border border-pink-200">
+
+        <input 
+            type="text" 
+            id="display"
+            class="w-full h-16 text-right text-2xl px-4 border border-pink-300 rounded-xl 
+                   mb-4 bg-pink-100 text-pink-800 font-semibold"
+            disabled
+        />
+
+        <div class="grid grid-cols-4 gap-3">
+
+            <button class="btn bg-pink-300" data-value="7">7</button>
+            <button class="btn bg-pink-300" data-value="8">8</button>
+            <button class="btn bg-pink-300" data-value="9">9</button>
+            <button class="btn bg-pink-400" data-value="/">÷</button>
+
+            <button class="btn bg-pink-300" data-value="4">4</button>
+            <button class="btn bg-pink-300" data-value="5">5</button>
+            <button class="btn bg-pink-300" data-value="6">6</button>
+            <button class="btn bg-pink-400" data-value="*">×</button>
+
+            <button class="btn bg-pink-300" data-value="1">1</button>
+            <button class="btn bg-pink-300" data-value="2">2</button>
+            <button class="btn bg-pink-300" data-value="3">3</button>
+            <button class="btn bg-pink-400" data-value="-">−</button>
+
+            <button class="btn bg-pink-300" data-value="0">0</button>
+            <button class="btn bg-pink-300" data-value=".">.</button>
+            <button class="btn bg-red-300" id="clear">C</button>
+            <button class="btn bg-pink-400" data-value="+">+</button>
+
+            <button class="btn bg-green-300 col-span-4 font-bold" id="equals">=</button>
+
+        </div>
+    </div>
+
+    <div class="overflow-hidden mt-8">
+        <p class="animate-marquee text-center text-pink-700 font-semibold text-lg whitespace-nowrap">
+            This calculator is made by Helen Stepani Parhusip 
+        </p>
+    </div>
+
+
+    <script>
+        const display = document.getElementById("display");
+
+        const inputButtons = document.querySelectorAll(".btn[data-value]");
+        const equals = document.getElementById("equals");
+        const clearBtn = document.getElementById("clear");
+
+    
+        inputButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                display.value += btn.dataset.value;
+            });
+        });
+
+    
+        equals.addEventListener("click", () => {
+            try {
+                if (display.value === "") return;
+                display.value = eval(display.value);
+            } catch {
+                display.value = "Error";
+            }
+        });
+
+    
+        clearBtn.addEventListener("click", () => {
+            display.value = "";
+        });
+    </script>
+
+    <style>
+        .btn {
+            padding: 14px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: white;
+            border-radius: 12px;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.08);
+            opacity: 0.9;
+        }
+
+    
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .animate-marquee {
+            display: inline-block;
+            animation: marquee 12s linear infinite;
+        }
+    </style>
+
+</body>
+</html>
